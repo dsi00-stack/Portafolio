@@ -65,7 +65,10 @@ function Contacto() {
   return (
     <section className="seccion">
       <h1>Contacto</h1>
-      <p>¿Tienes un proyecto en mente? Escríbeme y te responderé lo antes posible.</p>
+      <p>
+        ¿Quieres revisar la seguridad de tu red o de tus servidores? Escríbeme y te
+        responderé lo antes posible.
+      </p>
 
       <form className="formulario" onSubmit={enviarFormulario} noValidate>
         <label htmlFor="nombre">Nombre</label>
@@ -77,6 +80,7 @@ function Contacto() {
         <label htmlFor="asunto">Asunto</label>
         <select id="asunto" name="asunto" value={formulario.asunto} onChange={cambiarCampo}>
           <option value="Presupuesto">Presupuesto</option>
+          <option value="Auditoría de seguridad">Auditoría de seguridad</option>
           <option value="Colaboración">Colaboración</option>
           <option value="Otro">Otro</option>
         </select>

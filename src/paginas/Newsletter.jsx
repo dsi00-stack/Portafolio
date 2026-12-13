@@ -8,13 +8,13 @@ import { useState, useEffect } from 'react'
 import { useImmer } from 'use-immer'
 
 // Temas que el usuario puede elegir
-const temasDisponibles = ['Desarrollo web', 'Sistemas', 'Ciberseguridad']
+const temasDisponibles = ['Ciberseguridad', 'Redes', 'Sistemas', 'Alertas de vulnerabilidades']
 
-// Boletines de meses anteriores (contenido de ejemplo)
+// Boletines de meses anteriores
 const boletines = [
-  { id: 1, mes: 'Octubre', resumen: 'Novedades de React y nuevos proyectos del equipo.' },
-  { id: 2, mes: 'Noviembre', resumen: 'Consejos para proteger tu servidor web.' },
-  { id: 3, mes: 'Diciembre', resumen: 'Resumen del año en DigitalEvolution S.A.' }
+  { id: 1, mes: 'Octubre', resumen: 'Cómo detectar puertos abiertos en tu red con Nmap y por qué cerrarlos.' },
+  { id: 2, mes: 'Noviembre', resumen: 'Phishing: cinco señales para reconocer un correo falso antes de hacer clic.' },
+  { id: 3, mes: 'Diciembre', resumen: 'Lista de comprobación de seguridad para empezar el año: contraseñas, copias y actualizaciones.' }
 ]
 
 // Nombre de la clave donde se guarda el registro en el navegador
@@ -90,7 +90,10 @@ function Newsletter() {
   return (
     <section className="seccion">
       <h1>Newsletter mensual</h1>
-      <p>Regístrate y recibe cada mes las novedades de mis proyectos.</p>
+      <p>
+        Regístrate y recibe cada mes consejos de ciberseguridad, avisos de nuevas
+        vulnerabilidades y las novedades de mis proyectos.
+      </p>
 
       {registrado ? (
         <div className="aviso exito">

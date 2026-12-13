@@ -208,3 +208,11 @@ body {
   background-color: var(--color-principal);
   color: white;
 }
+
+.pie p {
+  margin: 0.3rem 0;
+}
+
+.pie a {
+  color: white;
+}

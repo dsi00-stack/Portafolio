@@ -9,9 +9,9 @@ import { Link } from 'react-router-dom'
 
 // Frases que irán apareciendo una detrás de otra
 const frases = [
-  'Técnico en Administración de Sistemas',
-  'Desarrollador web con React',
-  'Miembro de DigitalEvolution S.A.'
+  'Técnico en Ciberseguridad',
+  'Especialista en sistemas y redes',
+  'Auditorías de seguridad en DigitalEvolution S.A.'
 ]
 
 function Inicio() {
@@ -24,10 +24,12 @@ function Inicio() {
   // useImmer: lista de habilidades. Con Immer podemos "modificar" el objeto
   // directamente dentro de la función y la librería crea la copia por nosotros.
   const [habilidades, actualizarHabilidades] = useImmer([
-    { id: 1, nombre: 'HTML y CSS', destacada: false },
-    { id: 2, nombre: 'JavaScript y React', destacada: false },
-    { id: 3, nombre: 'Linux y redes', destacada: false },
-    { id: 4, nombre: 'Bases de datos SQL', destacada: false }
+    { id: 1, nombre: 'Sistemas', destacada: false },
+    { id: 2, nombre: 'Redes', destacada: false },
+    { id: 3, nombre: 'Nmap', destacada: false },
+    { id: 4, nombre: 'Wireshark', destacada: false },
+    { id: 5, nombre: 'Linux', destacada: false },
+    { id: 6, nombre: 'Firewalls', destacada: false }
   ])
 
   // useEffect: se ejecuta una vez al cargar la página para cambiar el título
@@ -59,7 +61,8 @@ function Inicio() {
       <p className="frase-rotativa">{frases[indiceFrase]}</p>
 
       <p>
-        Formo parte del equipo de DigitalEvolution S.A. Aquí puedes ver mi trabajo
+        Formo parte del equipo de DigitalEvolution S.A., donde me encargo de que la
+        infraestructura de nuestros clientes sea segura. Aquí puedes ver mi trabajo
         y ponerte en contacto conmigo.
       </p>
 
@@ -79,8 +82,12 @@ function Inicio() {
       {/* Renderizado condicional: solo se muestra si mostrarSobreMi es true */}
       {mostrarSobreMi && (
         <p>
-          Estudio 2.º de ASIX. Me interesan los sistemas, las redes y el desarrollo
-          de aplicaciones web modernas.
+          Estudio 2.º de ASIX y me he especializado en ciberseguridad. Me gusta
+          entender cómo funcionan las redes por dentro: analizo el tráfico con
+          Wireshark, busco puertos y servicios expuestos con Nmap y configuro
+          servidores Linux siguiendo buenas prácticas de seguridad. Mi objetivo es
+          ayudar a las pequeñas empresas a detectar sus vulnerabilidades antes de
+          que lo haga otra persona.
         </p>
       )}
 
