@@ -1,0 +1,6 @@
+# Carpetas que NO se suben a GitHub
+node_modules
+dist
+.vscode
+.DS_Store
+*.log

@@ -1,0 +1,14 @@
+# Configuración de despliegue en Netlify (integración continua con GitHub)
+# Cada vez que se haga "git push", Netlify ejecuta el comando y publica la carpeta dist.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Redirección necesaria para React Router:
+# si alguien entra directamente a /contacto, Netlify devuelve index.html
+# y React Router se encarga de mostrar la página correcta (evita el error 404).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
