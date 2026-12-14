@@ -13,6 +13,66 @@ const frases = [
   'Auditorías de seguridad en DigitalEvolution S.A.'
 ]
 
+const servicios = [
+  {
+    id: 1,
+    imagen: '/img/auditoria-red.jpg',
+    textoImagen: 'Persona trabajando con varios portátiles',
+    titulo: 'Auditoría de redes',
+    descripcion: 'Reviso tu red para encontrar equipos expuestos, puertos abiertos y servicios vulnerables.'
+  },
+  {
+    id: 2,
+    imagen: '/img/servidor-linux.jpg',
+    textoImagen: 'Terminal de Ubuntu con el comando sudo',
+    titulo: 'Bastionado de servidores',
+    descripcion: 'Configuro tus servidores Linux y Windows para que sean más difíciles de atacar.'
+  },
+  {
+    id: 3,
+    imagen: '/img/cortafuegos.jpg',
+    textoImagen: 'Candado rojo sobre el teclado de un ordenador',
+    titulo: 'Cortafuegos y VPN',
+    descripcion: 'Instalo cortafuegos y accesos remotos seguros para proteger tu red y a tu equipo.'
+  },
+  {
+    id: 4,
+    imagen: '/img/analisis-trafico.jpg',
+    textoImagen: 'Panel de luces LED de color verde azulado',
+    titulo: 'Formación en seguridad',
+    descripcion: 'Enseño a tu plantilla a reconocer el phishing y a usar contraseñas seguras.'
+  }
+]
+
+const trayectoria = [
+  {
+    id: 1,
+    periodo: '2026 - actualidad',
+    titulo: 'Técnico de ciberseguridad',
+    lugar: 'DigitalEvolution S.A.',
+    descripcion: 'Auditorías de red y bastionado de sistemas para pequeñas empresas.'
+  },
+  {
+    id: 2,
+    periodo: '2025 - 2027',
+    titulo: 'CFGS Administración de Sistemas Informáticos en Red (ASIX)',
+    lugar: 'Ciclo formativo de grado superior',
+    descripcion: 'Sistemas operativos, redes, bases de datos, servicios de red y seguridad.'
+  },
+  {
+    id: 3,
+    periodo: '2025',
+    titulo: 'Curso de introducción a la ciberseguridad',
+    lugar: 'Formación online',
+    descripcion: 'Fundamentos de seguridad, análisis de vulnerabilidades y uso de Nmap y Wireshark.'
+  }
+]
+
+// Convierte un nivel (1 a 5) en estrellas: 4 -> ★★★★☆
+function mostrarEstrellas(nivel) {
+  return '★'.repeat(nivel) + '☆'.repeat(5 - nivel)
+}
+
 function Inicio() {
   const [indiceFrase, setIndiceFrase] = useState(0)
   const [mostrarSobreMi, setMostrarSobreMi] = useState(false)
@@ -87,18 +147,24 @@ function Inicio() {
 
   return (
     <section className="seccion">
-      <h1>Hola, soy Deivisom</h1>
-      <p className="frase-rotativa">{frases[indiceFrase]}</p>
+      <div className="portada">
+        <div className="portada-texto">
+          <h1>Hola, soy Deivisom</h1>
+          <p className="frase-rotativa">{frases[indiceFrase]}</p>
 
-      <p>
-        Formo parte del equipo de DigitalEvolution S.A., donde me encargo de que la
-        infraestructura de nuestros clientes sea segura. Aquí puedes ver mi trabajo
-        y ponerte en contacto conmigo.
-      </p>
+          <p>
+            Formo parte del equipo de DigitalEvolution S.A., donde me encargo de que la
+            infraestructura de nuestros clientes sea segura. Aquí puedes ver mi trabajo
+            y ponerte en contacto conmigo.
+          </p>
 
-      <p>
-        <Link to="/proyectos" className="boton">Ver mis proyectos</Link>
-      </p>
+          <p>
+            <Link to="/proyectos" className="boton">Ver mis proyectos</Link>
+          </p>
+        </div>
+
+        <img className="foto-perfil" src="/img/perfil.jpg" alt="Foto de Deivisom" />
+      </div>
 
       <h2>Sobre mí</h2>
       <button
@@ -119,6 +185,17 @@ function Inicio() {
           que lo haga otra persona.
         </p>
       )}
+
+      <h2>Qué ofrezco</h2>
+      <div className="servicios">
+        {servicios.map((servicio) => (
+          <article key={servicio.id} className="servicio">
+            <img className="imagen-servicio" src={servicio.imagen} alt={servicio.textoImagen} />
+            <h3>{servicio.titulo}</h3>
+            <p>{servicio.descripcion}</p>
+          </article>
+        ))}
+      </div>
 
       <h2>Habilidades</h2>
       <p>Haz clic en una habilidad para ver en qué consiste y mi nivel.</p>
@@ -143,16 +220,28 @@ function Inicio() {
             <article key={habilidad.id} className="detalle-habilidad">
               <h3>{habilidad.nombre}</h3>
               <p>{habilidad.descripcion}</p>
-              <label htmlFor={'nivel-' + habilidad.id}>
-                Nivel: {habilidad.nivel} de 5
-              </label>
-              <meter id={'nivel-' + habilidad.id} min="0" max="5" value={habilidad.nivel}>
-                {habilidad.nivel} de 5
-              </meter>
+              <p className="nivel">
+                Nivel:{' '}
+                <span className="estrellas" role="img" aria-label={habilidad.nivel + ' de 5'}>
+                  {mostrarEstrellas(habilidad.nivel)}
+                </span>
+              </p>
             </article>
           ))}
         </div>
       )}
+
+      <h2>Formación y experiencia</h2>
+      <ol className="linea-tiempo">
+        {trayectoria.map((etapa) => (
+          <li key={etapa.id} className="etapa">
+            <p className="periodo">{etapa.periodo}</p>
+            <h3>{etapa.titulo}</h3>
+            <p className="lugar">{etapa.lugar}</p>
+            <p>{etapa.descripcion}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }
