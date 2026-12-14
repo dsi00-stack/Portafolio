@@ -5,3 +5,7 @@ dist
 .claude
 .DS_Store
 *.log
+
+# Archivos personales que no deben estar en el repositorio
+CLAUDE.md
+IAW - UT2 - Personal portfolio.pdf

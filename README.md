@@ -6,9 +6,9 @@ Proyecto de la asignatura **Implantación de Aplicaciones Web (2.º ASIX)**, hec
 
 | Página | Ruta | useState | useImmer | useEffect |
 |---|---|---|---|---|
-| Inicio (Landing) | `/` | frase rotativa, mostrar "Sobre mí" | lista de habilidades | título + temporizador |
-| Proyectos | `/proyectos` | filtro, cargando | lista de proyectos (favoritos) | título + carga simulada |
-| Contacto | `/contacto` | error, enviado | datos del formulario | título + ocultar aviso |
+| Inicio (Landing) | `/` | frase rotativa, mostrar "Sobre mí" | habilidades (abrir detalle y nivel) | título + temporizador |
+| Proyectos | `/proyectos` | filtro, buscador, cargando, proyecto abierto | lista de proyectos (favoritos) | título + carga simulada + guardar favoritos; tecla Escape en el detalle |
+| Contacto | `/contacto` | error, enviado | datos del formulario | título + guardar borrador + ocultar aviso |
 | Newsletter | `/newsletter` | registrado, boletín abierto | datos del suscriptor | título + localStorage |
 
 ## Estructura
@@ -18,9 +18,11 @@ src/
 ├── main.jsx            Punto de entrada (BrowserRouter)
 ├── App.jsx             Rutas y estructura común
 ├── estilos.css         Estilos globales
-├── componentes/        Cabecera, PiePagina, TarjetaProyecto
+├── componentes/        Cabecera, PiePagina, TarjetaProyecto, DetalleProyecto
 ├── paginas/            Inicio, Proyectos, Contacto, Newsletter
-└── datos/              proyectos.js (datos de ejemplo)
+└── datos/              proyectos.js (datos de los proyectos)
+public/
+└── img/                Fotos de los proyectos
 ```
 
 ## Uso
