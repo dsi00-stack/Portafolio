@@ -1,11 +1,8 @@
-// Tarjeta que muestra un proyecto. Recibe los datos por "props" y dos funciones:
-//  - alMarcarFavorito: marca o desmarca el proyecto como favorito.
-//  - alVerDetalle: abre la ventana con la información completa.
-// El estado vive en la página Proyectos; la tarjeta solo avisa de lo que se ha pulsado.
+// Tarjeta de un proyecto. El estado vive en la página Proyectos;
+// la tarjeta solo avisa de lo que se ha pulsado mediante las funciones que recibe.
 function TarjetaProyecto({ proyecto, alMarcarFavorito, alVerDetalle }) {
   return (
     <article className="tarjeta">
-      {/* Foto del proyecto: "alt" describe la imagen (obligatorio en HTML) */}
       <img className="imagen-tarjeta" src={proyecto.imagen} alt={proyecto.textoImagen} />
       <h3>{proyecto.titulo}</h3>
       <p className="etiqueta">{proyecto.categoria}</p>

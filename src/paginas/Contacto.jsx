@@ -7,7 +7,6 @@
 import { useState, useEffect } from 'react'
 import { useImmer } from 'use-immer'
 
-// Valores iniciales del formulario (se reutilizan para vaciarlo)
 const formularioVacio = {
   nombre: '',
   correo: '',
@@ -15,36 +14,26 @@ const formularioVacio = {
   mensaje: ''
 }
 
-// Número máximo de caracteres del mensaje
 const MAXIMO_CARACTERES = 500
-
-// Nombre de la clave donde se guarda el borrador en el navegador
 const CLAVE_BORRADOR = 'borradorContacto'
 
-// Lee el borrador guardado; si no hay ninguno, devuelve el formulario vacío
 function leerBorrador() {
   const guardado = localStorage.getItem(CLAVE_BORRADOR)
   return guardado ? JSON.parse(guardado) : formularioVacio
 }
 
 function Contacto() {
-  // useImmer: guarda todos los campos del formulario en un solo objeto.
-  // Se le pasa la función leerBorrador para que empiece con el borrador guardado.
+  // Todos los campos en un solo objeto; empieza con el borrador guardado, si lo hay
   const [formulario, actualizarFormulario] = useImmer(leerBorrador)
 
-  // useState: texto del error de validación ('' = sin error)
   const [error, setError] = useState('')
-
-  // useState: true cuando el mensaje se ha enviado correctamente
   const [enviado, setEnviado] = useState(false)
 
-  // useEffect: título de la pestaña
   useEffect(() => {
     document.title = 'Contacto | DigitalEvolution S.A.'
   }, [])
 
-  // useEffect: cada vez que cambia el formulario se guarda como borrador.
-  // Si está vacío, se borra el borrador guardado.
+  // Guarda el borrador cada vez que cambia el formulario (si está vacío, lo borra)
   useEffect(() => {
     if (JSON.stringify(formulario) === JSON.stringify(formularioVacio)) {
       localStorage.removeItem(CLAVE_BORRADOR)
@@ -53,7 +42,7 @@ function Contacto() {
     }
   }, [formulario])
 
-  // useEffect: cuando "enviado" pasa a true, se oculta el aviso a los 4 segundos
+  // Oculta el aviso de "enviado" a los 4 segundos
   useEffect(() => {
     if (!enviado) return
     const espera = setTimeout(() => setEnviado(false), 4000)
@@ -68,13 +57,11 @@ function Contacto() {
     })
   }
 
-  // Vacía el formulario (y con él, el borrador guardado)
   function vaciarFormulario() {
     actualizarFormulario(() => formularioVacio)
     setError('')
   }
 
-  // Validación y "envío" del formulario
   function enviarFormulario(evento) {
     evento.preventDefault() // evita que la página se recargue
 
@@ -89,10 +76,9 @@ function Contacto() {
 
     setError('')
     setEnviado(true)
-    actualizarFormulario(() => formularioVacio) // vacía el formulario
+    actualizarFormulario(() => formularioVacio)
   }
 
-  // Caracteres escritos en el mensaje y si se está acercando al límite
   const caracteresEscritos = formulario.mensaje.length
   const cercaDelLimite = caracteresEscritos > MAXIMO_CARACTERES - 50
 
@@ -131,7 +117,6 @@ function Contacto() {
             onChange={cambiarCampo}
           ></textarea>
 
-          {/* Contador de caracteres: cambia de color cerca del límite */}
           <p id="contador-mensaje" className={cercaDelLimite ? 'contador limite' : 'contador'}>
             {caracteresEscritos} / {MAXIMO_CARACTERES} caracteres
           </p>
@@ -146,7 +131,6 @@ function Contacto() {
           </div>
         </form>
 
-        {/* Datos de contacto al lado del formulario */}
         <aside className="datos-contacto" aria-label="Datos de contacto">
           <h2>Datos de contacto</h2>
           <dl>
@@ -168,7 +152,6 @@ function Contacto() {
         </aside>
       </div>
 
-      {/* Mensajes que aparecen solo cuando corresponde */}
       {error !== '' && <p className="aviso error">{error}</p>}
       {enviado && <p className="aviso exito">¡Mensaje enviado! Gracias por contactar.</p>}
     </section>

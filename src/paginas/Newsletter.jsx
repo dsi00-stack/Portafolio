@@ -7,7 +7,6 @@
 import { useState, useEffect } from 'react'
 import { useImmer } from 'use-immer'
 
-// Temas que el usuario puede elegir
 const temasDisponibles = ['Ciberseguridad', 'Redes', 'Sistemas', 'Alertas de vulnerabilidades']
 
 // Boletines de meses anteriores
@@ -17,25 +16,21 @@ const boletines = [
   { id: 3, mes: 'Diciembre', resumen: 'Lista de comprobación de seguridad para empezar el año: contraseñas, copias y actualizaciones.' }
 ]
 
-// Nombre de la clave donde se guarda el registro en el navegador
 const CLAVE_GUARDADO = 'suscriptorNewsletter'
 
 function Newsletter() {
-  // useImmer: datos del suscriptor; "intereses" es un array que modificamos con Immer
+  // "intereses" es un array que se modifica con push y splice gracias a Immer
   const [suscriptor, actualizarSuscriptor] = useImmer({
     nombre: '',
     correo: '',
     intereses: []
   })
 
-  // useState: true cuando el usuario ya se ha registrado
   const [registrado, setRegistrado] = useState(false)
-
-  // useState: id del boletín anterior que se está mostrando (null = ninguno)
+  // id del boletín anterior que se está mostrando (null = ninguno)
   const [boletinAbierto, setBoletinAbierto] = useState(null)
 
-  // useEffect: al entrar en la página, cambia el título y comprueba
-  // si ya había un registro guardado en el navegador (localStorage)
+  // Al entrar, comprueba si ya había un registro guardado en el navegador
   useEffect(() => {
     document.title = 'Newsletter | DigitalEvolution S.A.'
 
@@ -46,14 +41,13 @@ function Newsletter() {
     }
   }, [actualizarSuscriptor])
 
-  // useEffect: cuando el usuario se registra, guarda sus datos en localStorage
+  // Cuando el usuario se registra, guarda sus datos en el navegador
   useEffect(() => {
     if (registrado) {
       localStorage.setItem(CLAVE_GUARDADO, JSON.stringify(suscriptor))
     }
   }, [registrado, suscriptor])
 
-  // Cambia nombre o correo
   function cambiarCampo(evento) {
     const { name, value } = evento.target
     actualizarSuscriptor((borrador) => {
@@ -61,7 +55,6 @@ function Newsletter() {
     })
   }
 
-  // Añade o quita un interés de la lista (push / splice gracias a Immer)
   function alternarInteres(tema) {
     actualizarSuscriptor((borrador) => {
       const posicion = borrador.intereses.indexOf(tema)
@@ -80,7 +73,6 @@ function Newsletter() {
     }
   }
 
-  // Borra el registro para poder probar de nuevo
   function darseDeBaja() {
     localStorage.removeItem(CLAVE_GUARDADO)
     actualizarSuscriptor(() => ({ nombre: '', correo: '', intereses: [] }))

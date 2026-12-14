@@ -1,5 +1,4 @@
-// Componente principal: define la estructura común (cabecera, contenido y pie)
-// y las rutas de la aplicación con React Router.
+// Estructura común (cabecera, contenido y pie) y rutas con React Router
 import { Routes, Route } from 'react-router-dom'
 import Cabecera from './componentes/Cabecera.jsx'
 import PiePagina from './componentes/PiePagina.jsx'
@@ -13,7 +12,6 @@ function App() {
     <>
       <Cabecera />
 
-      {/* <main> contiene la página que toque según la URL */}
       <main className="contenido">
         <Routes>
           <Route path="/" element={<Inicio />} />

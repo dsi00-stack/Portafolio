@@ -1,9 +1,4 @@
 // Datos de los proyectos realizados.
-// Están separados del código de las páginas para que sea fácil editarlos.
-// - descripcion: texto corto que se ve en la tarjeta.
-// - detalle: texto largo que se ve al pulsar "Ver más".
-// - imagen: ruta de la foto dentro de la carpeta public (fotos de Unsplash).
-// - textoImagen: descripción de la foto para el atributo alt.
 const proyectos = [
   {
     id: 1,

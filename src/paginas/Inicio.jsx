@@ -7,7 +7,6 @@ import { useState, useEffect } from 'react'
 import { useImmer } from 'use-immer'
 import { Link } from 'react-router-dom'
 
-// Frases que irán apareciendo una detrás de otra
 const frases = [
   'Técnico en Ciberseguridad',
   'Especialista en sistemas y redes',
@@ -15,16 +14,11 @@ const frases = [
 ]
 
 function Inicio() {
-  // useState: número de la frase que se muestra (0, 1, 2...)
   const [indiceFrase, setIndiceFrase] = useState(0)
-
-  // useState: si el bloque "Sobre mí" está desplegado o no
   const [mostrarSobreMi, setMostrarSobreMi] = useState(false)
 
-  // useImmer: lista de habilidades. Cada una tiene una descripción, un nivel (1 a 5)
-  // y "abierta", que indica si se está mostrando su detalle.
-  // Con Immer podemos "modificar" el objeto directamente dentro de la función
-  // y la librería crea la copia por nosotros.
+  // useImmer: con Immer se puede "modificar" el objeto directamente
+  // y la librería crea la copia nueva por nosotros
   const [habilidades, actualizarHabilidades] = useImmer([
     {
       id: 1,
@@ -70,25 +64,20 @@ function Inicio() {
     }
   ])
 
-  // Habilidades que tienen el detalle abierto (se muestran debajo de la lista)
   const habilidadesAbiertas = habilidades.filter((h) => h.abierta)
 
-  // useEffect: se ejecuta una vez al cargar la página para cambiar el título
   useEffect(() => {
     document.title = 'Inicio | DigitalEvolution S.A.'
   }, [])
 
-  // useEffect: temporizador que cambia la frase cada 3 segundos
+  // Cambia la frase cada 3 segundos; al salir de la página se para el temporizador
   useEffect(() => {
     const temporizador = setInterval(() => {
       setIndiceFrase((anterior) => (anterior + 1) % frases.length)
     }, 3000)
-
-    // Limpieza: al salir de la página se para el temporizador
     return () => clearInterval(temporizador)
   }, [])
 
-  // Abre o cierra el detalle de una habilidad (usando Immer)
   function alternarDetalle(id) {
     actualizarHabilidades((borrador) => {
       const habilidad = borrador.find((h) => h.id === id)
@@ -120,7 +109,6 @@ function Inicio() {
         {mostrarSobreMi ? 'Ocultar' : 'Leer más'}
       </button>
 
-      {/* Renderizado condicional: solo se muestra si mostrarSobreMi es true */}
       {mostrarSobreMi && (
         <p>
           Estudio 2.º de ASIX y me he especializado en ciberseguridad. Me gusta
@@ -149,7 +137,6 @@ function Inicio() {
         ))}
       </ul>
 
-      {/* Detalle de las habilidades abiertas: descripción y barra de nivel */}
       {habilidadesAbiertas.length > 0 && (
         <div className="detalles-habilidades">
           {habilidadesAbiertas.map((habilidad) => (
@@ -159,7 +146,6 @@ function Inicio() {
               <label htmlFor={'nivel-' + habilidad.id}>
                 Nivel: {habilidad.nivel} de 5
               </label>
-              {/* <meter> es la etiqueta HTML para mostrar un valor dentro de un rango */}
               <meter id={'nivel-' + habilidad.id} min="0" max="5" value={habilidad.nivel}>
                 {habilidad.nivel} de 5
               </meter>

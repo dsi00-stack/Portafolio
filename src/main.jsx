@@ -1,5 +1,4 @@
-// Punto de entrada de la aplicación.
-// Aquí se "monta" React dentro del <div id="raiz"> del index.html.
+// Punto de entrada: monta React dentro del <div id="raiz"> del index.html
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'

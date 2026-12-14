@@ -1,4 +1,3 @@
-// Cabecera con el nombre de la empresa y el menú de navegación.
 // Se usa <NavLink> (y no <a>) para que React Router cambie de página sin recargar.
 import { NavLink } from 'react-router-dom'
 

@@ -1,10 +1,9 @@
-// Ventana (modal) con la información completa de un proyecto.
-// Se cierra con el botón "Cerrar", pulsando fuera de la ventana o con la tecla Escape.
+// Ventana con la información completa de un proyecto.
+// Se cierra con el botón "Cerrar", pulsando fuera o con la tecla Escape.
 import { useEffect } from 'react'
 
 function DetalleProyecto({ proyecto, alCerrar }) {
-  // useEffect: mientras la ventana está abierta, escucha la tecla Escape para cerrarla.
-  // Al cerrarse, la función de limpieza quita el "escuchador" del teclado.
+  // Escucha la tecla Escape mientras la ventana está abierta y deja de hacerlo al cerrarse
   useEffect(() => {
     function pulsarTecla(evento) {
       if (evento.key === 'Escape') {
@@ -21,7 +20,6 @@ function DetalleProyecto({ proyecto, alCerrar }) {
     evento.stopPropagation()
   }
 
-  // El fondo oscuro cierra la ventana si se pulsa sobre él (y no sobre la ventana)
   return (
     <div className="fondo-modal" onClick={alCerrar}>
       <div
